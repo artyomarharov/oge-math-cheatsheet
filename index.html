@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ОГЭ математика - удобная шпаргалка</title>
+  <style>
+    :root {
+      --bg: #f4f6f3;
+      --paper: #ffffff;
+      --ink: #17211f;
+      --muted: #5d6d68;
+      --line: #d7dfdb;
+      --soft: #edf4f1;
+      --green: #1f6f63;
+      --blue: #2e5f90;
+      --violet: #8e88bd;
+      --orange: #d46b2c;
+      --warn: #fff3d2;
+      --shadow: 0 14px 34px rgba(31, 45, 41, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(244,246,243,.98), rgba(238,243,240,.98)),
+        repeating-linear-gradient(0deg, rgba(31,111,99,.04) 0 1px, transparent 1px 34px);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    .page { max-width: 1320px; margin: 0 auto; padding: 24px; }
+    header { padding: 28px 0 18px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: end; }
+    h1 { margin: 0; font-size: clamp(2.3rem, 5vw, 5.2rem); line-height: .96; letter-spacing: 0; }
+    .lead { margin: 16px 0 0; max-width: 850px; color: var(--muted); font-size: 1.08rem; line-height: 1.55; }
+    .notice { background: var(--warn); border: 1px solid #ead69a; border-radius: 8px; padding: 16px; line-height: 1.5; box-shadow: var(--shadow); }
+    .notice b { color: #68470f; }
+
+    nav { position: sticky; top: 0; z-index: 10; display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; background: rgba(244,246,243,.94); backdrop-filter: blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    nav a { flex: 0 0 auto; text-decoration: none; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 10px 14px; font-weight: 800; }
+    nav a:hover { border-color: var(--green); color: var(--green); }
+
+    section { padding: 48px 0 18px; border-bottom: 1px solid var(--line); }
+    h2 { margin: 0; font-size: clamp(1.8rem, 3.4vw, 3.2rem); line-height: 1.05; letter-spacing: 0; }
+    .section-note { margin: 10px 0 24px; max-width: 900px; color: var(--muted); line-height: 1.55; }
+    .topic { margin: 22px 0; padding: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+    .topic h3 { margin: 0 0 14px; font-size: 1.6rem; line-height: 1.15; }
+    .topic h4 { margin: 18px 0 8px; font-size: 1.12rem; }
+    .topic p, .topic li { color: var(--muted); line-height: 1.52; }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .72fr); gap: 20px; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .subgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .mini { border: 1px solid var(--line); background: #fbfcfb; border-radius: 8px; padding: 14px; }
+    .mini h4:first-child { margin-top: 0; }
+    .formula { margin: 10px 0; padding: 11px 13px; border-left: 4px solid var(--green); border-radius: 6px; background: #f7faf8; font-family: "Times New Roman", Georgia, serif; font-size: 1.18rem; line-height: 1.5; color: #111; }
+    .formula.small { font-size: 1.03rem; }
+    .frac {
+      display: inline-grid;
+      grid-template-rows: auto auto;
+      align-items: center;
+      justify-items: center;
+      vertical-align: middle;
+      margin: 0 .18em;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+    .frac > span:first-child {
+      display: block;
+      min-width: 100%;
+      padding: 0 .25em .1em;
+      border-bottom: 1.5px solid currentColor;
+      text-align: center;
+    }
+    .frac > span:last-child {
+      display: block;
+      padding: .12em .25em 0;
+      text-align: center;
+    }
+    .sqrt {
+      display: inline-block;
+      padding-left: .15em;
+      border-top: 1.5px solid currentColor;
+      transform: translateY(.08em);
+    }
+    .tag { display: inline-block; margin: 0 6px 8px 0; padding: 4px 9px; border-radius: 999px; background: var(--soft); color: #31524d; font-size: .88rem; font-weight: 800; }
+    .tip { margin: 12px 0; padding: 12px 14px; border: 1px solid #e5d29b; background: var(--warn); border-radius: 8px; color: #4b3a15; line-height: 1.45; }
+
+    .diagram { display: block; width: 100%; max-width: 440px; height: auto; margin: 8px auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .diagram text { font-family: "Times New Roman", Georgia, serif; fill: #111; font-size: 15px; }
+    .diagram .thin { stroke: #111; stroke-width: 2; fill: none; }
+    .diagram .soft { fill: rgba(142,136,189,.28); stroke: var(--violet); stroke-width: 2; }
+    .diagram .blue { stroke: #8498d6; stroke-width: 2; fill: none; }
+    .diagram .dash { stroke-dasharray: 8 7; }
+    .diagram .orange { stroke: var(--orange); }
+    .diagram .axis { stroke: #222; stroke-width: 1.5; marker-end: url(#arrow); }
+    .wide { max-width: 650px; }
+    .photo {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      margin: 8px auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(31,45,41,.08);
+    }
+    .geo-figure {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      margin: 10px auto 4px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .geo-figure text { font-family: "Times New Roman", Georgia, serif; fill: #111; font-size: 15px; }
+    .geo-figure .thin { stroke: #111; stroke-width: 2; fill: none; }
+    .geo-figure .soft { fill: rgba(142,136,189,.24); stroke: var(--violet); stroke-width: 2; }
+    .geo-figure .blue { stroke: #8498d6; stroke-width: 2; fill: none; }
+    .geo-figure .shade { fill: rgba(132,152,214,.18); }
+    .venn-grid { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 12px; }
+    .venn-card { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: grid; grid-template-columns: 80px 1fr; align-items: center; gap: 10px; background: #fff; }
+    .venn-card strong { font-family: "Times New Roman", Georgia, serif; font-size: 1.4rem; }
+
+    .toc-block { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+    .toc-card { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+    .toc-card h3 { margin: 0 0 8px; }
+
+    @media (max-width: 980px) {
+      header, .grid-2, .grid-3, .toc-block { grid-template-columns: 1fr; }
+      .subgrid, .venn-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page { padding: 16px; }
+      .topic { padding: 16px; }
+      .formula { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 Z" fill="#222"></path>
+      </marker>
+    </defs>
+  </svg>
+  <div class="page">
+    <header>
+      <div>
+        <h1>ОГЭ математика</h1>
+        <p class="lead">Полная шпаргалка из файла перенесена в страницу: текст набран вручную, геометрические схемы перерисованы средствами HTML/SVG, а для шины и печи поставлены отдельные понятные изображения.</p>
+      </div>
+      <aside class="notice"><b>Логика страницы:</b> материалы разбиты на 3 большие части. Внутри каждого блока есть формулы, пояснения, мини-схемы и подсказки, чтобы ребенку было удобно читать, а не разглядывать мелкий скан.</aside>
+    </header>
+
+    <nav>
+      <a href="#practice">1. Задания 1-5</a>
+      <a href="#algebra">2. Алгебра</a>
+      <a href="#geometry">3. Геометрия</a>
+      <a href="#graphs">Графики</a>
+    </nav>
+
+    <section id="practice">
+      <h2>1 часть. Задания 1-5</h2>
+      <p class="section-note">Шины, листы, деревни, тарифы, печи и квартиры. В этих задачах важнее всего правильно распознать, что означает каждое число в условии.</p>
+
+      <article class="topic">
+        <div class="grid-2">
+          <div>
+            <h3>Шины</h3>
+            <span class="tag">маркировка</span><span class="tag">проценты</span><span class="tag">дюймы</span>
+            <p>Пример записи: <b>205/55 R14</b>.</p>
+            <ul>
+              <li><b>205</b> - ширина шины B в миллиметрах.</li>
+              <li><b>55</b> - сколько процентов высота профиля H составляет от ширины B.</li>
+              <li><b>14</b> - диаметр диска d в дюймах. 1 дюйм = 25,4 мм.</li>
+            </ul>
+            <div class="formula">H = <span class="frac"><span>B · процент</span><span>100</span></span></div>
+            <div class="formula">d = номер R · 25,4 мм</div>
+            <div class="formula">D = 2H + d = 2 · <span class="frac"><span>B · процент</span><span>100</span></span> + R · 25,4</div>
+            <p>Если сравнивают две шины с одинаковым диаметром диска, то при разности диаметров дисковая часть сокращается:</p>
+            <div class="formula">r₂ - r₁ = H₂ - H₁ = <span class="frac"><span>B₂·p₂</span><span>100</span></span> - <span class="frac"><span>B₁·p₁</span><span>100</span></span></div>
+            <div class="formula">процентное отличие = <span class="frac"><span>разница между диаметрами</span><span>диаметр завода</span></span> · 100</div>
+          </div>
+          <img class="photo" src="assets/oge-cheatsheet/media/tire.jpg" alt="Схема шины: ширина B, высота профиля H, диаметр диска d и общий диаметр D">
+        </div>
+      </article>
+
+      <article class="topic">
+        <div class="grid-2">
+          <div>
+            <h3>Листы форматов A0, A1, A2...</h3>
+            <span class="tag">подобие</span><span class="tag">площадь</span>
+            <p>Номер листа показывает, сколько раз лист A0 разделили пополам.</p>
+            <div class="formula">количество листов формата Aₙ из одного A0 = 2ⁿ</div>
+            <p>Пример: из одного листа A6 получится листов A9:</p>
+            <div class="formula">2<sup>9-6</sup> = 2³ = 8</div>
+            <p>Все листы A0, A1, A2 подобны друг другу, поэтому отношения сторон одинаковы:</p>
+            <div class="formula"><span class="frac"><span>большая сторона</span><span>меньшая сторона</span></span> = √2 ≈ 1,4</div>
+            <div class="formula"><span class="frac"><span>меньшая сторона</span><span>большая сторона</span></span> = <span class="frac"><span>1</span><span>√2</span></span> ≈ 0,7</div>
+            <div class="formula">S<sub>листа</sub> = <span class="frac"><span>S<sub>A0</sub></span><span>2<sup>номер листа</sup></span></span> = <span class="frac"><span>10000 см²</span><span>2<sup>номер листа</sup></span></span></div>
+            <div class="formula">S<sub>листа</sub> = <span class="frac"><span>длина (мм)</span><span>10</span></span> · <span class="frac"><span>ширина (мм)</span><span>10</span></span></div>
+            <p>Для двух соседних форматов коэффициент подобия k = √2 ≈ 1,41.</p>
+            <div class="formula">шрифт в большем листе ≈ шрифт в меньшем листе · 1,41</div>
+            <div class="formula">шрифт в меньшем листе ≈ <span class="frac"><span>шрифт в большем листе</span><span>1,41</span></span></div>
+            <div class="formula"><span class="frac"><span>длина большего</span><span>длина меньшего</span></span> = <span class="frac"><span>пункт на большем</span><span>пункт на меньшем</span></span></div>
+            <div class="formula">масса пачки = <span class="frac"><span>m<sub>1м²</sub></span><span>2<sup>номер листа</sup></span></span> · количество листов</div>
+          </div>
+          <svg class="diagram" viewBox="0 0 360 260" role="img" aria-label="Схема листа">
+            <rect x="95" y="35" width="140" height="190" fill="#fff" stroke="#111" stroke-width="2"/>
+            <line x1="95" y1="225" x2="235" y2="35" class="thin"/>
+            <text x="122" y="246">Меньшая сторона</text>
+            <text x="248" y="168" transform="rotate(-90 248 168)">Большая сторона</text>
+            <text x="134" y="132" transform="rotate(-52 134 132)">Диагональ</text>
+          </svg>
+        </div>
+      </article>
+
+      <article class="topic">
+        <div class="grid-2">
+          <div>
+            <h3>Деревни и дороги</h3>
+            <p>Расстояние между пунктами по проселочной дороге часто находится по теореме Пифагора.</p>
+            <div class="formula">c = √(a² + b²)</div>
+            <p>Для расхода топлива отдельно считают путь по шоссе и путь по грунтовой дороге:</p>
+            <div class="formula"><span class="frac"><span>расход по шоссе</span><span>100</span></span> · расстояние по шоссе = <span class="frac"><span>расход по грунтовой дороге</span><span>100</span></span> · расстояние по грунтовой дороге</div>
+          </div>
+          <svg class="diagram" viewBox="0 0 380 260" role="img" aria-label="Деревни и дороги">
+            <line x1="65" y1="40" x2="65" y2="210" class="thin"/>
+            <line x1="65" y1="40" x2="260" y2="40" class="thin"/>
+            <line x1="65" y1="210" x2="260" y2="40" class="thin dash"/>
+            <line x1="65" y1="125" x2="260" y2="40" class="thin dash"/>
+            <text x="48" y="45">3</text><text x="48" y="132">2</text><text x="48" y="215">1</text><text x="265" y="45">4</text>
+            <text x="155" y="31">a</text><text x="42" y="90">b</text><text x="152" y="95">c</text>
+            <line x1="190" y1="172" x2="245" y2="172" stroke="#777" stroke-width="5"/>
+            <text x="254" y="177">трасса</text>
+            <line x1="190" y1="205" x2="245" y2="205" class="thin dash"/>
+            <text x="254" y="209">проселочная дорога</text>
+          </svg>
+        </div>
+      </article>
+
+      <article class="topic">
+        <h3>Тарифы и проценты</h3>
+        <p>В вопросах “на сколько процентов...?” сравнивают позднее и раннее значение. То, что было <b>до</b>, берем за 100%.</p>
+        <div class="subgrid">
+          <div class="mini">
+            <h4>1 способ</h4>
+            <div class="formula"><span class="frac"><span>до</span><span>после</span></span> = <span class="frac"><span>100%</span><span>x%</span></span></div>
+            <div class="formula">ответ = x% - 100%</div>
+          </div>
+          <div class="mini">
+            <h4>2 способ</h4>
+            <div class="formula">разница = после - до</div>
+            <div class="formula"><span class="frac"><span>до</span><span>разница</span></span> = <span class="frac"><span>100%</span><span>y%</span></span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="topic">
+        <div class="grid-2">
+          <div>
+            <h3>Печи</h3>
+            <p><b>a</b> - длина, <b>b</b> - ширина, <b>c</b> - высота.</p>
+            <div class="formula">V = a · b · c</div>
+            <div class="formula">S<sub>пола</sub> = a · b</div>
+            <div class="formula">S<sub>стен с дверью</sub> = 2c(a + b)</div>
+            <div class="formula">S<sub>стен без двери</sub> = 2c(a + b) - S<sub>двери</sub></div>
+            <p>Радиус закругления арки находится по теореме Пифагора:</p>
+            <div class="formula">R = √(x² + (<span class="frac"><span>y</span><span>2</span></span>)²)</div>
+          </div>
+          <img class="photo" src="assets/oge-cheatsheet/media/stove.png" alt="Схема печи с кожухом, топкой, высотами 61 и 53 и шириной 36">
+        </div>
+      </article>
+
+      <article class="topic">
+        <h3>Квартиры на плане</h3>
+        <p>Площадь комнаты на плане с клетками:</p>
+        <div class="formula">S = длина · ширина · (длина стороны клетки)²</div>
+        <p>Если сторона клетки дана в сантиметрах, не забывай перевод в метры или квадратные метры.</p>
+        <h4>Отличие A от B в процентах</h4>
+        <p>Во всех подобных задачах за 100% берем число в конце вопроса. В русском языке то, с чем сравниваем, почти всегда находится в конце вопроса.</p>
+        <div class="subgrid">
+          <div class="mini"><div class="formula"><span class="frac"><span>B</span><span>A</span></span> = <span class="frac"><span>100%</span><span>x%</span></span></div><div class="formula">x% - 100%</div></div>
+          <div class="mini"><div class="formula">разница = A - B</div><div class="formula"><span class="frac"><span>B</span><span>разница</span></span> = <span class="frac"><span>100%</span><span>y%</span></span></div></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="algebra">
+      <h2>2 часть. Алгебра</h2>
+      <p class="section-note">Формулы сокращенного умножения, степени, корни, квадратный трехчлен, вероятность, множества, функции, прогрессии и метод интервалов.</p>
+
+      <div class="grid-3">
+        <article class="topic">
+          <h3>ФСУ</h3>
+          <div class="formula">(a + b)² = a² + 2ab + b²</div>
+          <div class="formula">(a - b)² = a² - 2ab + b²</div>
+          <div class="formula">a² - b² = (a - b)(a + b)</div>
+          <div class="formula">(a + b)³ = a³ + 3a²b + 3ab² + b³</div>
+          <div class="formula">(a - b)³ = a³ - 3a²b + 3ab² - b³</div>
+          <div class="formula">a³ + b³ = (a + b)(a² - ab + b²)</div>
+          <div class="formula">a³ - b³ = (a - b)(a² + ab + b²)</div>
+          <h4>Преобразования</h4>
+          <div class="formula">a(b + c - d) = ab + ac - ad</div>
+          <div class="formula">-(a - b) = b - a</div>
+        </article>
+
+        <article class="topic">
+          <h3>Степени и корни</h3>
+          <div class="formula">aⁿ = a · a · ... · a</div>
+          <div class="formula">aⁿ · aᵏ = aⁿ⁺ᵏ</div>
+          <div class="formula"><span class="frac"><span>aⁿ</span><span>aᵏ</span></span> = aⁿ⁻ᵏ</div>
+          <div class="formula">(aⁿ)ᵏ = aⁿᵏ</div>
+          <div class="formula">(a · b)ⁿ = aⁿ · bⁿ</div>
+          <div class="formula">(<span class="frac"><span>a</span><span>b</span></span>)ⁿ = <span class="frac"><span>aⁿ</span><span>bⁿ</span></span></div>
+          <div class="formula">a⁻ⁿ = <span class="frac"><span>1</span><span>aⁿ</span></span>, a ≠ 0</div>
+          <div class="formula"><span class="frac"><span>1</span><span>a⁻ⁿ</span></span> = aⁿ, a ≠ 0</div>
+          <div class="formula">a⁰ = 1</div>
+          <h4>Свойства корней</h4>
+          <div class="formula">√(a · b) = √a · √b</div>
+          <div class="formula">√(<span class="frac"><span>a</span><span>b</span></span>) = <span class="frac"><span>√a</span><span>√b</span></span></div>
+          <div class="formula">(√a)² = a</div>
+          <div class="formula">√a² = |a|</div>
+        </article>
+
+        <article class="topic">
+          <h3>Квадратный трехчлен</h3>
+          <div class="formula">ax² + bx + c = 0</div>
+          <div class="formula">D = b² - 4ac</div>
+          <div class="formula">x₁,₂ = <span class="frac"><span>-b ± √D</span><span>2a</span></span></div>
+          <h4>Теорема Виета</h4>
+          <div class="formula">x₁ + x₂ = <span class="frac"><span>-b</span><span>a</span></span></div>
+          <div class="formula">x₁ · x₂ = <span class="frac"><span>c</span><span>a</span></span></div>
+          <h4>Разложение на множители</h4>
+          <div class="formula">ax² + bx + c = a(x - x₁)(x - x₂)</div>
+        </article>
+      </div>
+
+      <article class="topic">
+        <h3>Множества и круги Эйлера</h3>
+        <p>A - все, что внутри круга A. B - все, что внутри круга B. Черта сверху означает противоположное событие: все, что снаружи круга.</p>
+        <p>∩ - пересечение: A ∩ B значит “A пересекается с B”. ∪ - объединение: A ∪ B значит “A объединяется с B”.</p>
+        <div class="venn-grid">
+          <div class="venn-card"><strong>A</strong><svg class="diagram" viewBox="0 0 180 100"><circle cx="70" cy="50" r="35" class="soft"/><circle cx="110" cy="50" r="35" class="thin"/><text x="55" y="28">A</text><text x="120" y="28">B</text></svg></div>
+          <div class="venn-card"><strong>Ā</strong><svg class="diagram" viewBox="0 0 180 100"><rect x="8" y="8" width="164" height="84" fill="#b8cae6"/><circle cx="70" cy="50" r="35" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="110" cy="50" r="35" fill="none" stroke="#111" stroke-width="2"/></svg></div>
+          <div class="venn-card"><strong>B</strong><svg class="diagram" viewBox="0 0 180 100"><circle cx="70" cy="50" r="35" class="thin"/><circle cx="110" cy="50" r="35" class="soft"/></svg></div>
+          <div class="venn-card"><strong>B̄</strong><svg class="diagram" viewBox="0 0 180 100"><rect x="8" y="8" width="164" height="84" fill="#b8cae6"/><circle cx="70" cy="50" r="35" fill="none" stroke="#111" stroke-width="2"/><circle cx="110" cy="50" r="35" fill="#fff" stroke="#111" stroke-width="2"/></svg></div>
+          <div class="venn-card"><strong>A ∩ B</strong><svg class="diagram" viewBox="0 0 180 100"><clipPath id="va"><circle cx="70" cy="50" r="35"/></clipPath><circle cx="70" cy="50" r="35" class="thin"/><circle cx="110" cy="50" r="35" class="thin"/><circle cx="110" cy="50" r="35" class="soft" clip-path="url(#va)"/></svg></div>
+          <div class="venn-card"><strong>A ∪ B</strong><svg class="diagram" viewBox="0 0 180 100"><circle cx="70" cy="50" r="35" class="soft"/><circle cx="110" cy="50" r="35" class="soft"/></svg></div>
+          <div class="venn-card"><strong>A ∩ B̄</strong><svg class="diagram" viewBox="0 0 180 100"><circle cx="70" cy="50" r="35" class="soft"/><circle cx="110" cy="50" r="35" fill="#fff" stroke="#111" stroke-width="2"/></svg></div>
+          <div class="venn-card"><strong>Ā ∪ B</strong><svg class="diagram" viewBox="0 0 180 100"><rect x="8" y="8" width="164" height="84" fill="#b8cae6"/><circle cx="70" cy="50" r="35" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="110" cy="50" r="35" class="soft"/></svg></div>
+        </div>
+      </article>
+
+      <div class="grid-3">
+        <article class="topic">
+          <h3>Теория вероятности</h3>
+          <div class="formula">n - общее число исходов</div>
+          <div class="formula">m - число исходов, благоприятствующих событию A</div>
+          <div class="formula">P(A) = <span class="frac"><span>m</span><span>n</span></span></div>
+          <h4>Несовместные события</h4>
+          <div class="formula">P(A + B) = P(A) + P(B)</div>
+          <h4>Независимые события</h4>
+          <div class="formula">P(AB) = P(A) · P(B)</div>
+        </article>
+
+        <article class="topic">
+          <h3>Прогрессии</h3>
+          <h4>Арифметическая</h4>
+          <p>Каждое следующее число больше или меньше предыдущего на одно и то же число.</p>
+          <div class="formula">aₙ = a₁ + d(n - 1)</div>
+          <div class="formula">Sₙ = <span class="frac"><span>a₁ + aₙ</span><span>2</span></span> · n</div>
+          <p>n - количество членов, a₁ - первый член, aₙ - n-й член, d - разность, Sₙ - сумма.</p>
+          <h4>Геометрическая</h4>
+          <p>Каждое следующее число больше или меньше предыдущего в одинаковое количество раз.</p>
+          <div class="formula">bₙ = b₁ · qⁿ⁻¹</div>
+          <div class="formula">Sₙ = b₁ · <span class="frac"><span>qⁿ - 1</span><span>q - 1</span></span></div>
+        </article>
+
+        <article class="topic">
+          <h3>Метод интервалов</h3>
+          <div class="formula"><span class="frac"><span>(x - 1)(x - 2)</span><span>(x - 3)(x - 4)</span></span> ≤ 0</div>
+          <ol>
+            <li>Найти нули числителя: x = 1 или x = 2.</li>
+            <li>Найти нули знаменателя: x = 3 или x = 4. Они всегда выколотые.</li>
+            <li>Расставить знаки на числовой прямой.</li>
+          </ol>
+          <svg class="diagram wide" viewBox="0 0 520 120" role="img" aria-label="Метод интервалов">
+            <line x1="40" y1="70" x2="470" y2="70" class="axis"/>
+            <text x="487" y="76">x</text>
+            <text x="70" y="42">+</text><text x="170" y="42">-</text><text x="275" y="42">+</text><text x="390" y="42">+</text>
+            <circle cx="120" cy="70" r="7" fill="#222"/><circle cx="220" cy="70" r="7" fill="#222"/><circle cx="320" cy="70" r="7" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="420" cy="70" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+            <text x="114" y="98">1</text><text x="214" y="98">2</text><text x="314" y="98">3</text><text x="414" y="98">4</text>
+            <line x1="120" y1="70" x2="220" y2="70" stroke="#555" stroke-width="8" opacity=".35"/>
+            <line x1="320" y1="70" x2="420" y2="70" stroke="#555" stroke-width="8" opacity=".2"/>
+          </svg>
+          <div class="formula">Ответ: ● → [ ;  ○ → ( &nbsp;&nbsp; x ∈ [1;2] ∪ (3;4)</div>
+          <p>Если нуль нечетной степени, знак функции при переходе через него меняется. Если нуль четной степени - не меняется.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="graphs">
+      <h2>Функции и графики</h2>
+      <p class="section-note">Этот блок относится к алгебре, но вынесен отдельно, потому что на листах много графических подсказок.</p>
+      <div class="grid-3">
+        <article class="topic">
+          <h3>Линейная функция</h3>
+          <div class="formula">y = kx + b</div>
+          <p><b>k</b> - наклон, крутость. <b>b</b> - высота, коэффициент b равен координате y точки пересечения графика с осью Oy.</p>
+          <p>Чем больше по модулю k, тем сильнее наклон прямой.</p>
+          <svg class="diagram" viewBox="0 0 300 230">
+            <line x1="40" y1="170" x2="260" y2="170" class="axis"/><line x1="90" y1="200" x2="90" y2="30" class="axis"/>
+            <path d="M45 170 L235 18" class="thin"/><path d="M45 190 L235 38" class="thin"/><path d="M45 210 L235 58" class="thin"/><path d="M45 150 L235 0" class="thin"/>
+            <text x="206" y="35">y=x+2</text><text x="206" y="58">y=x+1</text><text x="206" y="82">y=x</text><text x="206" y="108">y=x-1</text>
+          </svg>
+        </article>
+        <article class="topic">
+          <h3>Квадратичная функция</h3>
+          <div class="formula">y = ax² + bx + c</div>
+          <p>a &gt; 0 - ветви вверх. a &lt; 0 - ветви вниз. c - координата y точки пересечения графика с осью Oy.</p>
+          <p>Вершина параболы:</p>
+          <div class="formula">x<sub>в</sub> = <span class="frac"><span>-b</span><span>2a</span></span></div>
+          <p>Чтобы построить параболу, находят вершину и несколько точек слева и справа от нее.</p>
+          <svg class="diagram" viewBox="0 0 300 230">
+            <line x1="40" y1="170" x2="260" y2="170" class="axis"/><line x1="145" y1="205" x2="145" y2="25" class="axis"/>
+            <path d="M70 180 Q145 40 220 180" class="thin"/><path d="M90 45 Q145 195 210 45" class="thin"/>
+            <text x="183" y="96">a&gt;0</text><text x="68" y="58">a&lt;0</text>
+          </svg>
+        </article>
+        <article class="topic">
+          <h3>Гипербола</h3>
+          <div class="formula">y = <span class="frac"><span>k</span><span>x</span></span></div>
+          <p>При k &gt; 0 гипербола находится в I и III четвертях. При k &lt; 0 - во II и IV четвертях. Чем меньше значение |k|, тем сильнее гипербола прижимается к осям.</p>
+          <svg class="diagram" viewBox="0 0 300 230">
+            <line x1="40" y1="115" x2="260" y2="115" class="axis"/><line x1="150" y1="205" x2="150" y2="25" class="axis"/>
+            <path d="M165 75 C190 45 230 35 250 30 M135 155 C105 185 70 195 50 200" class="thin"/>
+            <path d="M55 38 C90 48 120 75 135 105 M165 125 C190 150 225 178 248 198" class="blue"/>
+            <text x="222" y="70">I</text><text x="64" y="82">II</text><text x="65" y="185">III</text><text x="220" y="174">IV</text>
+          </svg>
+        </article>
+      </div>
+
+      <article class="topic">
+        <h3>Графики №22</h3>
+        <div class="grid-2">
+          <div>
+            <h4>Раскрытие модуля</h4>
+            <div class="formula">y = |f(x)| ⇔ y = { f(x), если f(x) ≥ 0; -f(x), если f(x) &lt; 0 }</div>
+            <h4>Семейства прямых</h4>
+            <div class="formula">y = kx - семейство прямых, проходящих через начало координат (0;0)</div>
+            <div class="formula">y = m - семейство прямых, параллельных оси Ox</div>
+            <h4>Область определения</h4>
+            <div class="formula">y = √g(x) ⇒ g(x) ≥ 0</div>
+            <div class="formula">y = <span class="frac"><span>1</span><span>g(x)</span></span> ⇒ g(x) ≠ 0</div>
+          </div>
+          <div>
+            <svg class="diagram wide" viewBox="0 0 420 330" role="img" aria-label="Семейства графиков">
+              <line x1="40" y1="170" x2="380" y2="170" class="axis"/><line x1="210" y1="300" x2="210" y2="28" class="axis"/>
+              <g stroke="#8498d6" stroke-width="2">
+                <line x1="70" y1="285" x2="350" y2="55"/><line x1="80" y1="245" x2="340" y2="95"/><line x1="90" y1="210" x2="330" y2="130"/>
+                <line x1="70" y1="55" x2="350" y2="285"/><line x1="80" y1="95" x2="340" y2="245"/><line x1="90" y1="130" x2="330" y2="210"/>
+              </g>
+              <text x="246" y="63">y=2x</text><text x="258" y="102">y=1x</text><text x="272" y="142">y=0,5x</text><text x="268" y="222">y=-0,5x</text><text x="255" y="258">y=-1x</text><text x="240" y="292">y=-2x</text>
+            </svg>
+            <svg class="diagram wide" viewBox="0 0 420 180" role="img" aria-label="Прямые y=m">
+              <line x1="40" y1="130" x2="380" y2="130" class="axis"/><line x1="210" y1="155" x2="210" y2="20" class="axis"/>
+              <line x1="70" y1="72" x2="350" y2="72" class="blue"/><line x1="70" y1="100" x2="350" y2="100" class="blue"/>
+              <text x="360" y="76">y=2</text><text x="360" y="104">y=1</text>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <article class="topic">
+        <div class="grid-2">
+          <div>
+            <h3>Кусочно-заданная функция</h3>
+            <p>Функция, которая задана разными формулами на разных промежутках.</p>
+            <div class="formula">y = { x², при x &lt; 0; x, при 0 ≤ x &lt; 4; 4, при x ≥ 4 }</div>
+          </div>
+          <svg class="diagram wide" viewBox="0 0 440 300" role="img" aria-label="Кусочно-заданная функция">
+            <line x1="55" y1="235" x2="385" y2="235" class="axis"/><line x1="125" y1="260" x2="125" y2="30" class="axis"/>
+            <path d="M40 45 Q88 235 125 235" stroke="#62a65d" stroke-width="3" fill="none"/>
+            <line x1="125" y1="235" x2="265" y2="95" stroke="#e55c5c" stroke-width="3"/>
+            <line x1="265" y1="95" x2="382" y2="95" stroke="#c577d8" stroke-width="3"/>
+            <line x1="265" y1="35" x2="265" y2="250" stroke="#777" stroke-dasharray="8 7"/>
+            <text x="113" y="252">0</text><text x="150" y="252">1</text><text x="260" y="252">4</text><text x="98" y="100">4</text><text x="280" y="88">y=4</text>
+            <text x="36" y="275">x &lt; 0</text><text x="155" y="275">0 ≤ x &lt; 4</text><text x="292" y="275">x ≥ 4</text>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <section id="geometry">
+      <h2>3 часть. Геометрия</h2>
+      <p class="section-note">Все основные геометрические формулы и свойства из файла: углы, треугольники, окружности, площади, подобие, четырехугольники.</p>
+
+      <article class="topic">
+        <h3>Углы, параллельные прямые, многоугольники</h3>
+        <div class="grid-3">
+          <div class="mini">
+            <h4>Вертикальные и смежные углы</h4>
+            <svg class="geo-figure" viewBox="0 0 260 150" role="img" aria-label="Вертикальные и смежные углы">
+              <line x1="35" y1="78" x2="225" y2="78" class="thin"/>
+              <line x1="70" y1="30" x2="190" y2="125" class="thin"/>
+              <path d="M132 78 A38 38 0 0 1 162 101" class="soft"/>
+              <path d="M132 78 A42 42 0 0 1 102 55" class="soft"/>
+              <text x="88" y="61">1</text><text x="166" y="111">2</text><text x="158" y="70">3</text><text x="98" y="94">4</text>
+            </svg>
+            <p>Вертикальные углы - углы, стороны которых являются продолжением друг друга. Они равны.</p>
+            <div class="formula">∠1 = ∠2, ∠3 = ∠4</div>
+            <p>Смежные углы имеют одну общую сторону, а две другие стороны лежат на одной прямой.</p>
+            <div class="formula">∠1 + ∠2 = 180°</div>
+          </div>
+          <div class="mini">
+            <h4>Сумма углов</h4>
+            <svg class="geo-figure" viewBox="0 0 260 150" role="img" aria-label="Сумма углов многоугольников">
+              <polygon points="35,112 75,38 125,112" class="thin"/>
+              <rect x="148" y="48" width="72" height="64" class="thin"/>
+              <polygon points="70,130 35,90 52,42 105,42 122,90" class="thin"/>
+              <text x="45" y="30">180°</text><text x="153" y="38">360°</text><text x="54" y="145">540°</text>
+            </svg>
+            <div class="formula">треугольник: 180°</div>
+            <div class="formula">четырехугольник: 360°</div>
+            <div class="formula">пятиугольник: 540°</div>
+            <div class="formula">шестиугольник: 720°</div>
+          </div>
+          <div class="mini">
+            <h4>Признаки параллельности</h4>
+            <svg class="geo-figure" viewBox="0 0 260 150" role="img" aria-label="Признаки параллельности">
+              <line x1="35" y1="48" x2="225" y2="48" class="thin"/>
+              <line x1="35" y1="105" x2="225" y2="105" class="thin"/>
+              <line x1="96" y1="130" x2="165" y2="22" class="thin"/>
+              <path d="M120 48 A25 25 0 0 1 109 69" class="soft"/><path d="M143 105 A25 25 0 0 1 132 126" class="soft"/>
+              <text x="126" y="66">α</text><text x="150" y="124">α</text>
+            </svg>
+            <ol>
+              <li>Накрест лежащие углы равны.</li>
+              <li>Соответственные углы равны.</li>
+              <li>Сумма односторонних углов равна 180°.</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <article class="topic">
+        <h3>Тригонометрия и теоремы</h3>
+        <div class="grid-3">
+          <div class="mini">
+            <h4>Sin, cos, tg, ctg</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Прямоугольный треугольник для синуса и косинуса">
+              <polygon points="60,135 60,35 200,135" class="thin"/>
+              <rect x="60" y="119" width="16" height="16" fill="none" stroke="#111"/>
+              <path d="M178 135 A28 28 0 0 0 159 122" class="soft"/>
+              <text x="49" y="32">B</text><text x="48" y="154">C</text><text x="204" y="154">A</text>
+              <text x="120" y="154">AC</text><text x="35" y="90">BC</text><text x="128" y="82">AB</text>
+            </svg>
+            <div class="formula">sin ∠A = cos ∠B = <span class="frac"><span>BC</span><span>AB</span></span></div>
+            <div class="formula">cos ∠A = sin ∠B = <span class="frac"><span>AC</span><span>AB</span></span></div>
+            <div class="formula">tg ∠A = ctg ∠B = <span class="frac"><span>BC</span><span>AC</span></span></div>
+            <div class="formula">ctg ∠A = tg ∠B = <span class="frac"><span>AC</span><span>BC</span></span></div>
+          </div>
+          <div class="mini">
+            <h4>Тригонометрические тождества</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Единичная окружность для тригонометрических тождеств">
+              <circle cx="130" cy="88" r="58" class="thin"/>
+              <line x1="42" y1="88" x2="218" y2="88" class="thin"/>
+              <line x1="130" y1="150" x2="130" y2="26" class="thin"/>
+              <line x1="130" y1="88" x2="178" y2="55" class="blue"/>
+              <line x1="178" y1="55" x2="178" y2="88" stroke="#111" stroke-dasharray="5 4"/>
+              <text x="151" y="82">cos A</text><text x="184" y="74">sin A</text><text x="105" y="65">1</text>
+            </svg>
+            <div class="formula">sin²(A) + cos²(A) = 1</div>
+            <div class="formula">tg(A) · ctg(A) = 1</div>
+            <div class="formula">tg²(A) + 1 = <span class="frac"><span>1</span><span>cos²(A)</span></span></div>
+            <div class="formula">1 + ctg²(A) = <span class="frac"><span>1</span><span>sin²(A)</span></span></div>
+          </div>
+          <div class="mini">
+            <h4>Теоремы</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Треугольник для теорем синусов и косинусов">
+              <polygon points="45,128 198,128 95,38" class="thin"/>
+              <circle cx="118" cy="93" r="72" class="blue"/>
+              <path d="M65 128 A26 26 0 0 1 79 106" class="soft"/><path d="M178 128 A25 25 0 0 0 160 107" class="soft"/>
+              <text x="36" y="148">A</text><text x="202" y="148">C</text><text x="86" y="33">B</text>
+              <text x="118" y="145">b</text><text x="62" y="86">c</text><text x="158" y="86">a</text>
+            </svg>
+            <div class="formula">a² = b² + c² - 2bc·cos A</div>
+            <div class="formula">b² = a² + c² - 2ac·cos B</div>
+            <div class="formula">c² = a² + b² - 2ab·cos C</div>
+            <div class="formula"><span class="frac"><span>a</span><span>sin A</span></span> = <span class="frac"><span>b</span><span>sin B</span></span> = <span class="frac"><span>c</span><span>sin C</span></span> = 2R</div>
+            <div class="formula">a² + b² = c²</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="topic">
+        <h3>Треугольники</h3>
+        <div class="grid-3">
+          <div class="mini">
+            <h4>Площадь треугольника</h4>
+            <svg class="geo-figure" viewBox="0 0 260 180" role="img" aria-label="Площадь треугольника">
+              <polygon points="45,142 210,142 92,34" class="thin"/>
+              <line x1="92" y1="34" x2="92" y2="142" class="blue"/>
+              <rect x="92" y="126" width="16" height="16" fill="none" stroke="#111"/>
+              <circle cx="120" cy="95" r="37" class="thin"/>
+              <line x1="120" y1="95" x2="120" y2="132" class="blue"/>
+              <text x="122" y="132">r</text><text x="120" y="160">a</text><text x="77" y="94">hₐ</text>
+            </svg>
+            <div class="formula">S = <span class="frac"><span>1</span><span>2</span></span> · hₐ · a</div>
+            <div class="formula">S = <span class="frac"><span>1</span><span>2</span></span> · a · b · sin C</div>
+            <div class="formula">S = <span class="frac"><span>P · r</span><span>2</span></span>, где P = a + b + c</div>
+            <div class="formula">S = <span class="frac"><span>abc</span><span>4R</span></span></div>
+            <h4>Формула Герона</h4>
+            <div class="formula">S = √(p(p-a)(p-b)(p-c))</div>
+            <div class="formula">p = <span class="frac"><span>a + b + c</span><span>2</span></span></div>
+          </div>
+          <div class="mini">
+            <h4>Равносторонний треугольник</h4>
+            <svg class="geo-figure" viewBox="0 0 260 180" role="img" aria-label="Равносторонний треугольник">
+              <polygon points="55,145 205,145 130,35" class="thin"/>
+              <line x1="130" y1="35" x2="130" y2="145" class="blue"/>
+              <circle cx="130" cy="108" r="36" class="thin"/>
+              <circle cx="130" cy="108" r="73" class="blue"/>
+              <text x="126" y="164">a</text><text x="137" y="92">r</text><text x="137" y="68">R</text><text x="142" y="100">h</text>
+            </svg>
+            <p>Все стороны равны, все углы равны 60°.</p>
+            <div class="formula">h = <span class="frac"><span>√3</span><span>2</span></span> · a</div>
+            <div class="formula">r = <span class="frac"><span>√3</span><span>6</span></span> · a</div>
+            <div class="formula">R = <span class="frac"><span>√3</span><span>3</span></span> · a</div>
+          </div>
+          <div class="mini">
+            <h4>Прямоугольный треугольник</h4>
+            <svg class="geo-figure" viewBox="0 0 260 180" role="img" aria-label="Прямоугольный треугольник">
+              <polygon points="50,145 210,145 210,38" class="thin"/>
+              <rect x="194" y="129" width="16" height="16" fill="none" stroke="#111"/>
+              <line x1="210" y1="145" x2="125" y2="88" class="blue"/>
+              <text x="128" y="160">a</text><text x="218" y="96">b</text><text x="116" y="82">h</text><text x="124" y="90">c</text>
+              <path d="M75 145 A28 28 0 0 0 67 125" class="soft"/><text x="83" y="134">30°</text>
+            </svg>
+            <div class="formula">h = <span class="frac"><span>ab</span><span>c</span></span></div>
+            <div class="formula">h = √(cₐ · cᵦ)</div>
+            <div class="formula">R = <span class="frac"><span>c</span><span>2</span></span>, где c - гипотенуза</div>
+            <div class="formula">r = <span class="frac"><span>a + b - c</span><span>2</span></span></div>
+            <p>Катет, лежащий напротив угла 30°, равен половине гипотенузы.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="topic">
+        <h3>Свойства треугольника</h3>
+        <div class="grid-3">
+          <div class="mini">
+            <h4>Признаки равенства</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Признаки равенства треугольников">
+              <polygon points="35,130 105,130 65,45" class="thin"/>
+              <polygon points="150,130 220,130 180,45" class="thin"/>
+              <path d="M48 130 Q64 112 82 130" class="soft"/><path d="M163 130 Q179 112 197 130" class="soft"/>
+              <line x1="65" y1="45" x2="35" y2="130" stroke="#111" stroke-width="2"/><line x1="180" y1="45" x2="150" y2="130" stroke="#111" stroke-width="2"/>
+              <text x="58" y="96">=</text><text x="173" y="96">=</text>
+            </svg>
+            <ol>
+              <li>По двум сторонам и углу между ними.</li>
+              <li>По стороне и двум прилежащим к ней углам.</li>
+              <li>По трем сторонам.</li>
+            </ol>
+          </div>
+          <div class="mini">
+            <h4>Средняя линия</h4>
+            <svg class="geo-figure" viewBox="0 0 260 180" role="img" aria-label="Средняя линия треугольника">
+              <polygon points="50,145 210,145 130,35" class="thin"/>
+              <circle cx="90" cy="90" r="4" fill="#111"/><circle cx="170" cy="90" r="4" fill="#111"/>
+              <line x1="90" y1="90" x2="170" y2="90" class="blue"/>
+              <text x="42" y="162">A</text><text x="212" y="162">B</text><text x="130" y="30">C</text><text x="78" y="86">D</text><text x="178" y="86">E</text>
+            </svg>
+            <p>Отрезок, соединяющий середины двух сторон треугольника.</p>
+            <div class="formula">DE ∥ AB</div>
+            <div class="formula">DE = <span class="frac"><span>1</span><span>2</span></span> AB</div>
+            <div class="formula">S<sub>CDE</sub> = <span class="frac"><span>1</span><span>4</span></span> S<sub>ABC</sub></div>
+          </div>
+          <div class="mini">
+            <h4>Медиана</h4>
+            <svg class="geo-figure" viewBox="0 0 260 180" role="img" aria-label="Медианы треугольника">
+              <polygon points="45,145 215,145 125,34" class="thin"/>
+              <line x1="125" y1="34" x2="130" y2="145" class="blue"/>
+              <line x1="45" y1="145" x2="170" y2="90" class="blue"/>
+              <line x1="215" y1="145" x2="85" y2="90" class="blue"/>
+              <circle cx="128" cy="106" r="4" fill="#111"/><text x="134" y="104">O</text>
+              <text x="35" y="162">A</text><text x="218" y="162">B</text><text x="123" y="30">C</text>
+            </svg>
+            <p>Медиана, проведенная из прямого угла, равна половине гипотенузы.</p>
+            <div class="formula">CM = AM = MB</div>
+            <p>Медианы пересекаются в одной точке и делят друг друга в отношении 2:1 от вершины.</p>
+            <div class="formula"><span class="frac"><span>AO</span><span>OA₁</span></span> = <span class="frac"><span>BO</span><span>OB₁</span></span> = <span class="frac"><span>CO</span><span>OC₁</span></span> = <span class="frac"><span>2</span><span>1</span></span></div>
+            <p>Медиана делит треугольник на два треугольника равной площади.</p>
+            <div class="formula">AD = DC ⇒ S<sub>ABD</sub> = S<sub>DBC</sub></div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="mini">
+            <h4>Биссектриса</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Биссектриса треугольника">
+              <polygon points="45,135 215,135 92,42" class="thin"/>
+              <line x1="92" y1="42" x2="118" y2="135" class="blue"/>
+              <path d="M76 58 Q90 74 106 59" class="soft"/>
+              <circle cx="118" cy="96" r="34" class="thin"/>
+              <text x="35" y="152">A</text><text x="220" y="152">C</text><text x="86" y="36">B</text><text x="112" y="153">K</text>
+            </svg>
+            <div class="formula"><span class="frac"><span>AB</span><span>AK</span></span> = <span class="frac"><span>BC</span><span>CK</span></span> или <span class="frac"><span>CK</span><span>AK</span></span> = <span class="frac"><span>BC</span><span>AB</span></span></div>
+            <p>Точка пересечения биссектрис треугольника является центром вписанной окружности.</p>
+          </div>
+          <div class="mini">
+            <h4>Серединный перпендикуляр</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Серединные перпендикуляры">
+              <polygon points="52,132 210,132 116,36" class="thin"/>
+              <line x1="130" y1="132" x2="130" y2="54" class="blue"/>
+              <line x1="92" y1="84" x2="164" y2="84" class="blue"/>
+              <circle cx="130" cy="90" r="55" class="thin"/>
+              <rect x="130" y="116" width="14" height="14" fill="none" stroke="#111"/>
+              <circle cx="130" cy="90" r="4" fill="#111"/><text x="138" y="88">O</text>
+            </svg>
+            <p>Прямая, проходящая через середину отрезка перпендикулярно ему.</p>
+            <p>Центр описанной окружности - точка пересечения серединных перпендикуляров.</p>
+          </div>
+          <div class="mini">
+            <h4>Свойства высот</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Высоты треугольника">
+              <polygon points="42,132 218,132 172,42" class="thin"/>
+              <line x1="172" y1="42" x2="172" y2="132" class="blue"/>
+              <line x1="42" y1="132" x2="190" y2="78" class="blue"/>
+              <line x1="218" y1="132" x2="120" y2="88" class="blue"/>
+              <circle cx="169" cy="96" r="4" fill="#111"/><text x="176" y="98">O</text>
+              <text x="36" y="150">A</text><text x="220" y="150">C</text><text x="174" y="36">B</text>
+            </svg>
+            <p>В остроугольном треугольнике два треугольника, образованные высотами, подобны:</p>
+            <div class="formula">△AOH<sub>C</sub> ∼ △COH<sub>A</sub></div>
+            <p>Высота, проведенная к гипотенузе, образует три подобных треугольника:</p>
+            <div class="formula">△ABC ∼ △ACH₁ ∼ △ABH₁</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="topic">
+        <h3>Подобие</h3>
+        <div class="grid-2">
+          <div>
+            <ol>
+              <li>Если ∠A = ∠A₁ и ∠B = ∠B₁, то △ABC ∼ △A₁B₁C₁.</li>
+              <li>Если AB/A₁B₁ = BC/B₁C₁ и ∠B = ∠B₁, то △ABC ∼ △A₁B₁C₁.</li>
+              <li>Если AB/A₁B₁ = BC/B₁C₁ = AC/A₁C₁, то △ABC ∼ △A₁B₁C₁.</li>
+            </ol>
+            <div class="formula"><span class="frac"><span>S₂</span><span>S₁</span></span> = k²</div>
+          </div>
+          <svg class="diagram wide" viewBox="0 0 520 220">
+            <polygon points="55,165 165,165 95,60" fill="none" stroke="#8d99c5" stroke-width="3"/>
+            <polygon points="290,165 460,165 345,35" fill="none" stroke="#8d99c5" stroke-width="3"/>
+            <path d="M74 148 Q92 130 114 148" class="blue"/><path d="M309 148 Q337 120 370 148" class="blue"/>
+            <text x="50" y="185">A</text><text x="164" y="185">C</text><text x="88" y="54">B</text>
+            <text x="282" y="185">A₁</text><text x="458" y="185">C₁</text><text x="340" y="30">B₁</text>
+            <text x="113" y="130">S₁</text><text x="360" y="120">S₂</text><text x="218" y="110">∼</text>
+          </svg>
+        </div>
+      </article>
+
+      <article class="topic">
+        <h3>Четырехугольники</h3>
+        <div class="grid-3">
+          <div class="mini">
+            <h4>Квадрат и прямоугольник</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Квадрат и прямоугольник">
+              <rect x="38" y="45" width="72" height="72" class="thin"/><rect x="145" y="55" width="90" height="52" class="thin"/>
+              <text x="70" y="137">a</text><text x="180" y="128">a</text><text x="130" y="85">b</text>
+            </svg>
+            <div class="formula">квадрат: S = a²</div>
+            <div class="formula">прямоугольник: S = ab</div>
+          </div>
+          <div class="mini">
+            <h4>Параллелограмм</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Параллелограмм">
+              <polygon points="48,125 190,125 220,55 78,55" class="thin"/>
+              <line x1="78" y1="55" x2="78" y2="125" class="blue"/>
+              <rect x="78" y="109" width="16" height="16" fill="none" stroke="#111"/>
+              <path d="M64 125 A32 32 0 0 1 74 100" class="soft"/>
+              <text x="116" y="145">a</text><text x="85" y="98">h</text><text x="74" y="142">A</text>
+            </svg>
+            <div class="formula">S<sub>ABCD</sub> = AB · AD · sin ∠A</div>
+            <div class="formula">S<sub>ABCD</sub> = ah</div>
+            <p>В параллелограмме сумма углов, прилежащих к любой стороне, равна 180°.</p>
+            <div class="formula">∠A + ∠B = 180°, ∠B + ∠C = 180°</div>
+            <div class="formula">∠C + ∠D = 180°, ∠D + ∠A = 180°</div>
+          </div>
+          <div class="mini">
+            <h4>Трапеция</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Трапеция">
+              <polygon points="42,128 220,128 176,54 85,54" class="thin"/>
+              <line x1="85" y1="54" x2="85" y2="128" class="blue"/>
+              <line x1="65" y1="91" x2="198" y2="91" class="blue"/>
+              <rect x="85" y="112" width="16" height="16" fill="none" stroke="#111"/>
+              <text x="122" y="49">a</text><text x="122" y="147">b</text><text x="196" y="86">c</text><text x="95" y="96">h</text>
+            </svg>
+            <div class="formula">S = <span class="frac"><span>a + b</span><span>2</span></span> · h</div>
+            <p>Равнобедренная трапеция: боковые стороны равны, углы при основании равны.</p>
+            <p>Средняя линия трапеции параллельна основаниям и равна полусумме оснований.</p>
+            <div class="formula">c = <span class="frac"><span>a + b</span><span>2</span></span></div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="mini">
+            <h4>Ромб</h4>
+            <svg class="geo-figure" viewBox="0 0 260 190" role="img" aria-label="Ромб">
+              <polygon points="130,34 225,94 130,154 35,94" class="thin"/>
+              <line x1="35" y1="94" x2="225" y2="94" class="orange thin"/>
+              <line x1="130" y1="34" x2="130" y2="154" class="orange thin"/>
+              <circle cx="130" cy="94" r="32" class="thin"/>
+              <text x="138" y="87">r</text><text x="150" y="110">d₁</text><text x="97" y="88">d₂</text>
+            </svg>
+            <div class="formula">S = <span class="frac"><span>d₁ · d₂</span><span>2</span></span></div>
+            <div class="formula">S = ah</div>
+            <div class="formula">S = a² · sin A</div>
+            <div class="formula">S = 2ar</div>
+          </div>
+          <div class="mini">
+            <h4>Площадь четырехугольника</h4>
+            <svg class="geo-figure" viewBox="0 0 260 190" role="img" aria-label="Площадь четырехугольника по диагоналям">
+              <polygon points="45,120 90,48 218,80 188,154" class="thin"/>
+              <line x1="45" y1="120" x2="218" y2="80" class="orange thin"/>
+              <line x1="90" y1="48" x2="188" y2="154" class="thin"/>
+              <path d="M125 101 A28 28 0 0 1 147 93" class="soft"/>
+              <text x="91" y="118">d₁</text><text x="154" y="132">d₂</text><text x="145" y="102">α</text>
+            </svg>
+            <div class="formula">S = <span class="frac"><span>1</span><span>2</span></span> · d₁d₂ sin α</div>
+            <h4>Вписанный четырехугольник</h4>
+            <svg class="geo-figure" viewBox="0 0 260 180" role="img" aria-label="Вписанный четырехугольник">
+              <circle cx="130" cy="90" r="68" class="thin"/>
+              <polygon points="76,96 111,35 190,70 164,145" class="thin"/>
+              <text x="68" y="101">a</text><text x="103" y="31">b</text><text x="193" y="72">c</text><text x="168" y="151">d</text>
+            </svg>
+            <div class="formula">S = √((p-a)(p-b)(p-c)(p-d))</div>
+            <div class="formula">p = <span class="frac"><span>a + b + c + d</span><span>2</span></span></div>
+          </div>
+          <div class="mini">
+            <h4>Описанный и вписанный</h4>
+            <svg class="geo-figure" viewBox="0 0 260 190" role="img" aria-label="Описанный четырехугольник">
+              <circle cx="130" cy="95" r="48" class="thin"/>
+              <polygon points="52,133 96,30 198,52 211,142" class="thin"/>
+              <text x="70" y="80">a</text><text x="146" y="35">b</text><text x="207" y="96">c</text><text x="115" y="159">d</text>
+            </svg>
+            <p>Описанный четырехугольник:</p>
+            <div class="formula">a + c = b + d</div>
+            <p>Вписанный четырехугольник:</p>
+            <div class="formula">α + β = 180°</div>
+            <div class="formula">α = β</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="topic">
+        <h3>Окружность</h3>
+        <div class="grid-2">
+          <div>
+            <div class="formula">длина окружности: c = 2πR</div>
+            <div class="formula">площадь круга: S = πR²</div>
+            <div class="formula">площадь кругового сектора: S = <span class="frac"><span>πR²</span><span>360°</span></span> · α</div>
+            <div class="formula">длина дуги: l = <span class="frac"><span>πR</span><span>180°</span></span> · α</div>
+          </div>
+          <svg class="diagram" viewBox="0 0 300 230">
+            <circle cx="150" cy="115" r="75" fill="none" stroke="#111" stroke-width="2"/>
+            <path d="M150 115 L225 115 A75 75 0 0 1 175 185 Z" class="soft"/>
+            <line x1="150" y1="115" x2="225" y2="115" class="thin"/><line x1="150" y1="115" x2="175" y2="185" class="thin"/>
+            <circle cx="150" cy="115" r="4" fill="#111"/><text x="188" y="105">R</text><text x="162" y="148">α</text><text x="206" y="180">l</text>
+          </svg>
+        </div>
+      </article>
+
+      <article class="topic">
+        <h3>Метрические соотношения в окружности и свойства углов</h3>
+        <div class="grid-3">
+          <div class="mini">
+            <h4>Пересекающиеся хорды</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Пересекающиеся хорды">
+              <circle cx="130" cy="85" r="62" class="thin"/>
+              <line x1="72" y1="65" x2="188" y2="112" class="thin"/>
+              <line x1="74" y1="112" x2="190" y2="58" class="thin"/>
+              <circle cx="130" cy="86" r="4" fill="#111"/>
+              <text x="95" y="70">a</text><text x="154" y="109">b</text><text x="96" y="115">c</text><text x="155" y="67">d</text>
+            </svg>
+            <div class="formula">ad = bc</div>
+          </div>
+          <div class="mini">
+            <h4>Касательные из одной точки</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Касательные из одной точки">
+              <circle cx="150" cy="88" r="48" class="thin"/>
+              <line x1="48" y1="40" x2="190" y2="52" class="thin"/>
+              <line x1="48" y1="136" x2="183" y2="122" class="thin"/>
+              <circle cx="190" cy="52" r="4" fill="#111"/><circle cx="183" cy="122" r="4" fill="#111"/>
+              <text x="38" y="92">A</text><text x="192" y="49">B</text><text x="185" y="139">C</text>
+            </svg>
+            <div class="formula">AB = AC</div>
+          </div>
+          <div class="mini">
+            <h4>Секущая и касательная</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Секущая и касательная">
+              <circle cx="155" cy="92" r="48" class="thin"/>
+              <line x1="45" y1="135" x2="203" y2="65" class="thin"/>
+              <line x1="45" y1="135" x2="215" y2="135" class="thin"/>
+              <circle cx="117" cy="109" r="4" fill="#111"/><circle cx="199" cy="67" r="4" fill="#111"/><circle cx="201" cy="135" r="4" fill="#111"/>
+              <text x="36" y="152">A</text><text x="111" y="103">C</text><text x="202" y="63">D</text><text x="205" y="153">B</text>
+            </svg>
+            <div class="formula">AB² = AC · AD</div>
+            <div class="formula">AB · AC = AD · AE</div>
+          </div>
+        </div>
+        <div class="subgrid">
+          <div class="mini">
+            <h4>Вписанный и центральный углы</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Вписанный и центральный углы">
+              <circle cx="130" cy="85" r="62" class="thin"/>
+              <line x1="130" y1="85" x2="77" y2="118" class="thin"/><line x1="130" y1="85" x2="184" y2="117" class="thin"/>
+              <line x1="112" y1="25" x2="77" y2="118" class="thin"/><line x1="112" y1="25" x2="184" y2="117" class="thin"/>
+              <path d="M104 101 A31 31 0 0 1 157 101" class="soft"/><path d="M102 54 A28 28 0 0 1 123 53" class="blue"/>
+              <text x="125" y="107">α</text><text x="102" y="49">β</text>
+            </svg>
+            <div class="formula">β = <span class="frac"><span>α</span><span>2</span></span></div>
+          </div>
+          <div class="mini">
+            <h4>Вписанные углы, опирающиеся на одну дугу</h4>
+            <svg class="geo-figure" viewBox="0 0 260 170" role="img" aria-label="Вписанные углы на одну дугу">
+              <circle cx="130" cy="85" r="62" class="thin"/>
+              <line x1="72" y1="108" x2="184" y2="117" class="thin"/>
+              <line x1="72" y1="108" x2="105" y2="28" class="thin"/><line x1="184" y1="117" x2="105" y2="28" class="thin"/>
+              <line x1="72" y1="108" x2="158" y2="34" class="thin"/><line x1="184" y1="117" x2="158" y2="34" class="thin"/>
+              <line x1="72" y1="108" x2="194" y2="74" class="thin"/><line x1="184" y1="117" x2="194" y2="74" class="thin"/>
+              <text x="101" y="47">α</text><text x="153" y="51">β</text><text x="188" y="91">γ</text>
+            </svg>
+            <div class="formula">α = β = γ</div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>
